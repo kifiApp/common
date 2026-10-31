@@ -8,14 +8,43 @@ package kifi.goals;
 import "google/protobuf/timestamp.proto";
 
 message Wish {
+  reserved 3, 8, 9;
+  reserved "familyId", "isFamilyWish", "isPrivate";
+
   int64 id = 1;
   int64 userId = 2;
-  int64 familyId = 3;
   bytes wishData = 6;
-  bool isFamilyWish = 8;
-  bool isPrivate = 9;
   google.protobuf.Timestamp created_at = 10;
   google.protobuf.Timestamp updated_at = 11;
+  // 0 means the wish is not in a group.
+  int64 groupId = 12;
+  // Populated only when the wish is read by a non-owner.
+  WishReservation reservation = 13;
+}
+
+message WishReservation {
+  bool isReserved = 1;
+  bool reservedByMe = 2;
+}
+
+message WishGroup {
+  int64 id = 1;
+  int64 ownerUserId = 2;
+  string name = 3;
+  google.protobuf.Timestamp created_at = 4;
+}
+
+message GroupFollower {
+  int64 groupId = 1;
+  int64 followerUserId = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message WishShare {
+  int64 wishId = 1;
+  int64 ownerUserId = 2;
+  int64 granteeUserId = 3;
+  google.protobuf.Timestamp created_at = 4;
 }
 
 message WishData {
