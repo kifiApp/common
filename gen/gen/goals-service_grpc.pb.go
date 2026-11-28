@@ -34,13 +34,27 @@ type GoalsClient interface {
 	GetUserGoals(ctx context.Context, in *GetUserGoalsRequest, opts ...grpc.CallOption) (*GetUserGoalsResponse, error)
 	GetGoalByID(ctx context.Context, in *GetGoalByIDRequest, opts ...grpc.CallOption) (*Goal, error)
 	GetWishByID(ctx context.Context, in *GetWishByIDRequest, opts ...grpc.CallOption) (*Wish, error)
-	GetFamilyWishes(ctx context.Context, in *GetFamilyWishesRequest, opts ...grpc.CallOption) (*GetFamilyWishesResponse, error)
-	GetFamilyGoals(ctx context.Context, in *GetFamilyGoalsRequest, opts ...grpc.CallOption) (*GetFamilyGoalsResponse, error)
 	AddImagesToWish(ctx context.Context, in *AddImageToWishRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ListImages(ctx context.Context, in *ListImagesRequest, opts ...grpc.CallOption) (*WishImageList, error)
 	CompleteGoal(ctx context.Context, in *CompleteGoalRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	CheckSorting(ctx context.Context, in *GoalSortRequest, opts ...grpc.CallOption) (*GoalSortResponse, error)
 	UpdateCollectedAmount(ctx context.Context, in *CollectedAmountRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	CreateWishGroup(ctx context.Context, in *CreateWishGroupRequest, opts ...grpc.CallOption) (*WishGroup, error)
+	RenameWishGroup(ctx context.Context, in *RenameWishGroupRequest, opts ...grpc.CallOption) (*WishGroup, error)
+	DeleteWishGroup(ctx context.Context, in *DeleteWishGroupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListWishGroups(ctx context.Context, in *ListWishGroupsRequest, opts ...grpc.CallOption) (*ListWishGroupsResponse, error)
+	ListGroupWishes(ctx context.Context, in *ListGroupWishesRequest, opts ...grpc.CallOption) (*ListGroupWishesResponse, error)
+	AssignWishToGroup(ctx context.Context, in *AssignWishToGroupRequest, opts ...grpc.CallOption) (*AssignWishToGroupResponse, error)
+	AddFollower(ctx context.Context, in *FollowerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	RemoveFollower(ctx context.Context, in *FollowerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListFollowers(ctx context.Context, in *ListFollowersRequest, opts ...grpc.CallOption) (*ListFollowersResponse, error)
+	UnfollowGroup(ctx context.Context, in *UnfollowGroupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ShareWish(ctx context.Context, in *WishShareRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	RevokeWishShare(ctx context.Context, in *WishShareRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListWishShares(ctx context.Context, in *ListWishSharesRequest, opts ...grpc.CallOption) (*ListWishSharesResponse, error)
+	ListSharedWithMe(ctx context.Context, in *ListSharedWithMeRequest, opts ...grpc.CallOption) (*ListSharedWithMeResponse, error)
+	ReserveWish(ctx context.Context, in *ReservationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	CancelReservation(ctx context.Context, in *ReservationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
 type goalsClient struct {
@@ -150,24 +164,6 @@ func (c *goalsClient) GetWishByID(ctx context.Context, in *GetWishByIDRequest, o
 	return out, nil
 }
 
-func (c *goalsClient) GetFamilyWishes(ctx context.Context, in *GetFamilyWishesRequest, opts ...grpc.CallOption) (*GetFamilyWishesResponse, error) {
-	out := new(GetFamilyWishesResponse)
-	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/GetFamilyWishes", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *goalsClient) GetFamilyGoals(ctx context.Context, in *GetFamilyGoalsRequest, opts ...grpc.CallOption) (*GetFamilyGoalsResponse, error) {
-	out := new(GetFamilyGoalsResponse)
-	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/GetFamilyGoals", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *goalsClient) AddImagesToWish(ctx context.Context, in *AddImageToWishRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/AddImagesToWish", in, out, opts...)
@@ -213,6 +209,150 @@ func (c *goalsClient) UpdateCollectedAmount(ctx context.Context, in *CollectedAm
 	return out, nil
 }
 
+func (c *goalsClient) CreateWishGroup(ctx context.Context, in *CreateWishGroupRequest, opts ...grpc.CallOption) (*WishGroup, error) {
+	out := new(WishGroup)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/CreateWishGroup", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) RenameWishGroup(ctx context.Context, in *RenameWishGroupRequest, opts ...grpc.CallOption) (*WishGroup, error) {
+	out := new(WishGroup)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/RenameWishGroup", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) DeleteWishGroup(ctx context.Context, in *DeleteWishGroupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/DeleteWishGroup", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ListWishGroups(ctx context.Context, in *ListWishGroupsRequest, opts ...grpc.CallOption) (*ListWishGroupsResponse, error) {
+	out := new(ListWishGroupsResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ListWishGroups", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ListGroupWishes(ctx context.Context, in *ListGroupWishesRequest, opts ...grpc.CallOption) (*ListGroupWishesResponse, error) {
+	out := new(ListGroupWishesResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ListGroupWishes", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) AssignWishToGroup(ctx context.Context, in *AssignWishToGroupRequest, opts ...grpc.CallOption) (*AssignWishToGroupResponse, error) {
+	out := new(AssignWishToGroupResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/AssignWishToGroup", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) AddFollower(ctx context.Context, in *FollowerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/AddFollower", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) RemoveFollower(ctx context.Context, in *FollowerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/RemoveFollower", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ListFollowers(ctx context.Context, in *ListFollowersRequest, opts ...grpc.CallOption) (*ListFollowersResponse, error) {
+	out := new(ListFollowersResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ListFollowers", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) UnfollowGroup(ctx context.Context, in *UnfollowGroupRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/UnfollowGroup", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ShareWish(ctx context.Context, in *WishShareRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ShareWish", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) RevokeWishShare(ctx context.Context, in *WishShareRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/RevokeWishShare", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ListWishShares(ctx context.Context, in *ListWishSharesRequest, opts ...grpc.CallOption) (*ListWishSharesResponse, error) {
+	out := new(ListWishSharesResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ListWishShares", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ListSharedWithMe(ctx context.Context, in *ListSharedWithMeRequest, opts ...grpc.CallOption) (*ListSharedWithMeResponse, error) {
+	out := new(ListSharedWithMeResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ListSharedWithMe", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) ReserveWish(ctx context.Context, in *ReservationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ReserveWish", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *goalsClient) CancelReservation(ctx context.Context, in *ReservationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/CancelReservation", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GoalsServer is the server API for Goals service.
 // All implementations must embed UnimplementedGoalsServer
 // for forward compatibility
@@ -228,13 +368,27 @@ type GoalsServer interface {
 	GetUserGoals(context.Context, *GetUserGoalsRequest) (*GetUserGoalsResponse, error)
 	GetGoalByID(context.Context, *GetGoalByIDRequest) (*Goal, error)
 	GetWishByID(context.Context, *GetWishByIDRequest) (*Wish, error)
-	GetFamilyWishes(context.Context, *GetFamilyWishesRequest) (*GetFamilyWishesResponse, error)
-	GetFamilyGoals(context.Context, *GetFamilyGoalsRequest) (*GetFamilyGoalsResponse, error)
 	AddImagesToWish(context.Context, *AddImageToWishRequest) (*emptypb.Empty, error)
 	ListImages(context.Context, *ListImagesRequest) (*WishImageList, error)
 	CompleteGoal(context.Context, *CompleteGoalRequest) (*emptypb.Empty, error)
 	CheckSorting(context.Context, *GoalSortRequest) (*GoalSortResponse, error)
 	UpdateCollectedAmount(context.Context, *CollectedAmountRequest) (*emptypb.Empty, error)
+	CreateWishGroup(context.Context, *CreateWishGroupRequest) (*WishGroup, error)
+	RenameWishGroup(context.Context, *RenameWishGroupRequest) (*WishGroup, error)
+	DeleteWishGroup(context.Context, *DeleteWishGroupRequest) (*emptypb.Empty, error)
+	ListWishGroups(context.Context, *ListWishGroupsRequest) (*ListWishGroupsResponse, error)
+	ListGroupWishes(context.Context, *ListGroupWishesRequest) (*ListGroupWishesResponse, error)
+	AssignWishToGroup(context.Context, *AssignWishToGroupRequest) (*AssignWishToGroupResponse, error)
+	AddFollower(context.Context, *FollowerRequest) (*emptypb.Empty, error)
+	RemoveFollower(context.Context, *FollowerRequest) (*emptypb.Empty, error)
+	ListFollowers(context.Context, *ListFollowersRequest) (*ListFollowersResponse, error)
+	UnfollowGroup(context.Context, *UnfollowGroupRequest) (*emptypb.Empty, error)
+	ShareWish(context.Context, *WishShareRequest) (*emptypb.Empty, error)
+	RevokeWishShare(context.Context, *WishShareRequest) (*emptypb.Empty, error)
+	ListWishShares(context.Context, *ListWishSharesRequest) (*ListWishSharesResponse, error)
+	ListSharedWithMe(context.Context, *ListSharedWithMeRequest) (*ListSharedWithMeResponse, error)
+	ReserveWish(context.Context, *ReservationRequest) (*emptypb.Empty, error)
+	CancelReservation(context.Context, *ReservationRequest) (*emptypb.Empty, error)
 	mustEmbedUnimplementedGoalsServer()
 }
 
@@ -275,12 +429,6 @@ func (UnimplementedGoalsServer) GetGoalByID(context.Context, *GetGoalByIDRequest
 func (UnimplementedGoalsServer) GetWishByID(context.Context, *GetWishByIDRequest) (*Wish, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetWishByID not implemented")
 }
-func (UnimplementedGoalsServer) GetFamilyWishes(context.Context, *GetFamilyWishesRequest) (*GetFamilyWishesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetFamilyWishes not implemented")
-}
-func (UnimplementedGoalsServer) GetFamilyGoals(context.Context, *GetFamilyGoalsRequest) (*GetFamilyGoalsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetFamilyGoals not implemented")
-}
 func (UnimplementedGoalsServer) AddImagesToWish(context.Context, *AddImageToWishRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddImagesToWish not implemented")
 }
@@ -295,6 +443,54 @@ func (UnimplementedGoalsServer) CheckSorting(context.Context, *GoalSortRequest) 
 }
 func (UnimplementedGoalsServer) UpdateCollectedAmount(context.Context, *CollectedAmountRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateCollectedAmount not implemented")
+}
+func (UnimplementedGoalsServer) CreateWishGroup(context.Context, *CreateWishGroupRequest) (*WishGroup, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateWishGroup not implemented")
+}
+func (UnimplementedGoalsServer) RenameWishGroup(context.Context, *RenameWishGroupRequest) (*WishGroup, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RenameWishGroup not implemented")
+}
+func (UnimplementedGoalsServer) DeleteWishGroup(context.Context, *DeleteWishGroupRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteWishGroup not implemented")
+}
+func (UnimplementedGoalsServer) ListWishGroups(context.Context, *ListWishGroupsRequest) (*ListWishGroupsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListWishGroups not implemented")
+}
+func (UnimplementedGoalsServer) ListGroupWishes(context.Context, *ListGroupWishesRequest) (*ListGroupWishesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListGroupWishes not implemented")
+}
+func (UnimplementedGoalsServer) AssignWishToGroup(context.Context, *AssignWishToGroupRequest) (*AssignWishToGroupResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AssignWishToGroup not implemented")
+}
+func (UnimplementedGoalsServer) AddFollower(context.Context, *FollowerRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddFollower not implemented")
+}
+func (UnimplementedGoalsServer) RemoveFollower(context.Context, *FollowerRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveFollower not implemented")
+}
+func (UnimplementedGoalsServer) ListFollowers(context.Context, *ListFollowersRequest) (*ListFollowersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListFollowers not implemented")
+}
+func (UnimplementedGoalsServer) UnfollowGroup(context.Context, *UnfollowGroupRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UnfollowGroup not implemented")
+}
+func (UnimplementedGoalsServer) ShareWish(context.Context, *WishShareRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ShareWish not implemented")
+}
+func (UnimplementedGoalsServer) RevokeWishShare(context.Context, *WishShareRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RevokeWishShare not implemented")
+}
+func (UnimplementedGoalsServer) ListWishShares(context.Context, *ListWishSharesRequest) (*ListWishSharesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListWishShares not implemented")
+}
+func (UnimplementedGoalsServer) ListSharedWithMe(context.Context, *ListSharedWithMeRequest) (*ListSharedWithMeResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListSharedWithMe not implemented")
+}
+func (UnimplementedGoalsServer) ReserveWish(context.Context, *ReservationRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReserveWish not implemented")
+}
+func (UnimplementedGoalsServer) CancelReservation(context.Context, *ReservationRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CancelReservation not implemented")
 }
 func (UnimplementedGoalsServer) mustEmbedUnimplementedGoalsServer() {}
 
@@ -507,42 +703,6 @@ func _Goals_GetWishByID_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Goals_GetFamilyWishes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetFamilyWishesRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GoalsServer).GetFamilyWishes(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/kifi.goals.service.v1.Goals/GetFamilyWishes",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GoalsServer).GetFamilyWishes(ctx, req.(*GetFamilyWishesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Goals_GetFamilyGoals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetFamilyGoalsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GoalsServer).GetFamilyGoals(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/kifi.goals.service.v1.Goals/GetFamilyGoals",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GoalsServer).GetFamilyGoals(ctx, req.(*GetFamilyGoalsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _Goals_AddImagesToWish_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddImageToWishRequest)
 	if err := dec(in); err != nil {
@@ -633,6 +793,294 @@ func _Goals_UpdateCollectedAmount_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Goals_CreateWishGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateWishGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).CreateWishGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/CreateWishGroup",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).CreateWishGroup(ctx, req.(*CreateWishGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_RenameWishGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RenameWishGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).RenameWishGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/RenameWishGroup",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).RenameWishGroup(ctx, req.(*RenameWishGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_DeleteWishGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteWishGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).DeleteWishGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/DeleteWishGroup",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).DeleteWishGroup(ctx, req.(*DeleteWishGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ListWishGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWishGroupsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ListWishGroups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ListWishGroups",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ListWishGroups(ctx, req.(*ListWishGroupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ListGroupWishes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListGroupWishesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ListGroupWishes(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ListGroupWishes",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ListGroupWishes(ctx, req.(*ListGroupWishesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_AssignWishToGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssignWishToGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).AssignWishToGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/AssignWishToGroup",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).AssignWishToGroup(ctx, req.(*AssignWishToGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_AddFollower_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FollowerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).AddFollower(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/AddFollower",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).AddFollower(ctx, req.(*FollowerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_RemoveFollower_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FollowerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).RemoveFollower(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/RemoveFollower",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).RemoveFollower(ctx, req.(*FollowerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ListFollowers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFollowersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ListFollowers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ListFollowers",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ListFollowers(ctx, req.(*ListFollowersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_UnfollowGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnfollowGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).UnfollowGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/UnfollowGroup",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).UnfollowGroup(ctx, req.(*UnfollowGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ShareWish_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WishShareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ShareWish(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ShareWish",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ShareWish(ctx, req.(*WishShareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_RevokeWishShare_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WishShareRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).RevokeWishShare(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/RevokeWishShare",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).RevokeWishShare(ctx, req.(*WishShareRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ListWishShares_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListWishSharesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ListWishShares(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ListWishShares",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ListWishShares(ctx, req.(*ListWishSharesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ListSharedWithMe_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSharedWithMeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ListSharedWithMe(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ListSharedWithMe",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ListSharedWithMe(ctx, req.(*ListSharedWithMeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_ReserveWish_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ReserveWish(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ReserveWish",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ReserveWish(ctx, req.(*ReservationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Goals_CancelReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReservationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).CancelReservation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/CancelReservation",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).CancelReservation(ctx, req.(*ReservationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Goals_ServiceDesc is the grpc.ServiceDesc for Goals service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -685,14 +1133,6 @@ var Goals_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Goals_GetWishByID_Handler,
 		},
 		{
-			MethodName: "GetFamilyWishes",
-			Handler:    _Goals_GetFamilyWishes_Handler,
-		},
-		{
-			MethodName: "GetFamilyGoals",
-			Handler:    _Goals_GetFamilyGoals_Handler,
-		},
-		{
 			MethodName: "AddImagesToWish",
 			Handler:    _Goals_AddImagesToWish_Handler,
 		},
@@ -711,6 +1151,70 @@ var Goals_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateCollectedAmount",
 			Handler:    _Goals_UpdateCollectedAmount_Handler,
+		},
+		{
+			MethodName: "CreateWishGroup",
+			Handler:    _Goals_CreateWishGroup_Handler,
+		},
+		{
+			MethodName: "RenameWishGroup",
+			Handler:    _Goals_RenameWishGroup_Handler,
+		},
+		{
+			MethodName: "DeleteWishGroup",
+			Handler:    _Goals_DeleteWishGroup_Handler,
+		},
+		{
+			MethodName: "ListWishGroups",
+			Handler:    _Goals_ListWishGroups_Handler,
+		},
+		{
+			MethodName: "ListGroupWishes",
+			Handler:    _Goals_ListGroupWishes_Handler,
+		},
+		{
+			MethodName: "AssignWishToGroup",
+			Handler:    _Goals_AssignWishToGroup_Handler,
+		},
+		{
+			MethodName: "AddFollower",
+			Handler:    _Goals_AddFollower_Handler,
+		},
+		{
+			MethodName: "RemoveFollower",
+			Handler:    _Goals_RemoveFollower_Handler,
+		},
+		{
+			MethodName: "ListFollowers",
+			Handler:    _Goals_ListFollowers_Handler,
+		},
+		{
+			MethodName: "UnfollowGroup",
+			Handler:    _Goals_UnfollowGroup_Handler,
+		},
+		{
+			MethodName: "ShareWish",
+			Handler:    _Goals_ShareWish_Handler,
+		},
+		{
+			MethodName: "RevokeWishShare",
+			Handler:    _Goals_RevokeWishShare_Handler,
+		},
+		{
+			MethodName: "ListWishShares",
+			Handler:    _Goals_ListWishShares_Handler,
+		},
+		{
+			MethodName: "ListSharedWithMe",
+			Handler:    _Goals_ListSharedWithMe_Handler,
+		},
+		{
+			MethodName: "ReserveWish",
+			Handler:    _Goals_ReserveWish_Handler,
+		},
+		{
+			MethodName: "CancelReservation",
+			Handler:    _Goals_CancelReservation_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

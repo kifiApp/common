@@ -14,6 +14,7 @@ import "goals.proto";
 message CreateWishRequest {
   int64 userId = 1;
   kifi.goals.Wish wish = 2;
+  int64 callerUserId = 3;
 }
 
 message CreateWishResponse {
@@ -22,15 +23,18 @@ message CreateWishResponse {
 
 message UpdateWishRequest{
   kifi.goals.Wish wish = 1;
+  int64 callerUserId = 2;
 }
 
 message DeleteWishRequest{
   int64 wishID = 1;
+  int64 callerUserId = 2;
 }
 
 message CreateGoalRequest{
   int64 userId = 1;
   kifi.goals.Goal goal = 2;
+  int64 callerUserId = 3;
 }
 
 message CreateGoalResponse{
@@ -39,10 +43,12 @@ message CreateGoalResponse{
 
 message UpdateGoalRequest{
   kifi.goals.Goal goal = 1;
+  int64 callerUserId = 2;
 }
 
 message DeleteGoalRequest{
   int64 goalID = 1;
+  int64 callerUserId = 2;
 }
 
 message MakeWishAsGoalRequest{
@@ -50,6 +56,7 @@ message MakeWishAsGoalRequest{
   string price = 2;
   google.protobuf.Timestamp deadline = 3;
   string budget = 4;
+  int64 callerUserId = 5;
 }
 
 message MakeWishAsGoalResponse{
@@ -58,6 +65,7 @@ message MakeWishAsGoalResponse{
 
 message GetUserWishesRequest {
   int64 userId = 1;
+  int64 callerUserId = 2;
 }
 
 message GetUserWishesResponse {
@@ -66,6 +74,7 @@ message GetUserWishesResponse {
 
 message GetUserGoalsRequest{
   int64 userId = 1;
+  int64 callerUserId = 2;
 }
 
 message GetUserGoalsResponse{
@@ -74,49 +83,35 @@ message GetUserGoalsResponse{
 
 message GetWishByIDRequest {
   int64 wishID = 1;
+  int64 callerUserId = 2;
 }
 
 message GetGoalByIDRequest{
   int64 goalID = 1;
-}
-
-message GetFamilyWishesRequest {
-  int64 userId = 1;
-  int64 familyId = 2;
-}
-
-message GetFamilyGoalsRequest {
-  int64 userId = 1;
-  int64 familyId = 2;
-}
-
-message GetFamilyWishesResponse {
-  int64 familyId = 1;
-  repeated kifi.goals.Wish wishes = 2;
-}
-
-message GetFamilyGoalsResponse {
-  int64 familyId = 1;
-  repeated kifi.goals.Goal goals = 2;
+  int64 callerUserId = 2;
 }
 
 message AddImageToWishRequest {
   int64 wishID = 1;
   string imageUrl = 2;
   string bitmapUrl = 3;
+  int64 callerUserId = 4;
 }
 
 message ListImagesRequest {
   int64 wishID = 1;
+  int64 callerUserId = 2;
 }
 
 message CompleteGoalRequest {
   int64 goalID = 1;
+  int64 callerUserId = 2;
 }
 
 message GoalSortRequest{
   kifi.goals.Goal goal = 1;
   int32 priority = 2;
+  int64 callerUserId = 3;
 }
 
 
@@ -127,8 +122,102 @@ message GoalSortResponse{
 message CollectedAmountRequest{
   int64 goalId = 1;
   string collectedAmount = 2;
+  int64 callerUserId = 3;
 }
 
+
+message CreateWishGroupRequest {
+  int64 callerUserId = 1;
+  string name = 2;
+}
+
+message RenameWishGroupRequest {
+  int64 callerUserId = 1;
+  int64 groupId = 2;
+  string name = 3;
+}
+
+message DeleteWishGroupRequest {
+  int64 callerUserId = 1;
+  int64 groupId = 2;
+}
+
+message ListWishGroupsRequest {
+  int64 callerUserId = 1;
+}
+
+message ListWishGroupsResponse {
+  repeated kifi.goals.WishGroup groups = 1;
+}
+
+message ListGroupWishesRequest {
+  int64 callerUserId = 1;
+  int64 groupId = 2;
+}
+
+message ListGroupWishesResponse {
+  repeated kifi.goals.Wish wishes = 1;
+}
+
+message AssignWishToGroupRequest {
+  int64 callerUserId = 1;
+  int64 wishId = 2;
+  // 0 removes the wish from its group.
+  int64 groupId = 3;
+}
+
+message AssignWishToGroupResponse {
+  repeated int64 lostAccessUserIds = 1;
+}
+
+message FollowerRequest {
+  int64 callerUserId = 1;
+  int64 groupId = 2;
+  int64 followerUserId = 3;
+}
+
+message ListFollowersRequest {
+  int64 callerUserId = 1;
+  int64 groupId = 2;
+}
+
+message ListFollowersResponse {
+  repeated kifi.goals.GroupFollower followers = 1;
+}
+
+message UnfollowGroupRequest {
+  int64 callerUserId = 1;
+  int64 groupId = 2;
+}
+
+message WishShareRequest {
+  int64 callerUserId = 1;
+  int64 wishId = 2;
+  int64 granteeUserId = 3;
+}
+
+message ListWishSharesRequest {
+  int64 callerUserId = 1;
+  int64 wishId = 2;
+}
+
+message ListWishSharesResponse {
+  repeated kifi.goals.WishShare shares = 1;
+}
+
+message ListSharedWithMeRequest {
+  int64 callerUserId = 1;
+}
+
+message ListSharedWithMeResponse {
+  repeated kifi.goals.WishGroup groups = 1;
+  repeated kifi.goals.Wish wishes = 2;
+}
+
+message ReservationRequest {
+  int64 callerUserId = 1;
+  int64 wishId = 2;
+}
 
 service Goals{
   rpc CreateWish(CreateWishRequest) returns (CreateWishResponse);
@@ -142,11 +231,25 @@ service Goals{
   rpc GetUserGoals(GetUserGoalsRequest) returns (GetUserGoalsResponse);
   rpc GetGoalByID(GetGoalByIDRequest) returns (kifi.goals.Goal);
   rpc GetWishByID(GetWishByIDRequest) returns (kifi.goals.Wish);
-  rpc GetFamilyWishes(GetFamilyWishesRequest) returns (GetFamilyWishesResponse);
-  rpc GetFamilyGoals(GetFamilyGoalsRequest) returns (GetFamilyGoalsResponse);
   rpc AddImagesToWish(AddImageToWishRequest) returns (google.protobuf.Empty);
   rpc ListImages(ListImagesRequest) returns (kifi.goals.WishImageList);
   rpc CompleteGoal(CompleteGoalRequest) returns (google.protobuf.Empty);
   rpc CheckSorting(GoalSortRequest) returns (GoalSortResponse);
   rpc UpdateCollectedAmount(CollectedAmountRequest) returns (google.protobuf.Empty);
+  rpc CreateWishGroup(CreateWishGroupRequest) returns (kifi.goals.WishGroup);
+  rpc RenameWishGroup(RenameWishGroupRequest) returns (kifi.goals.WishGroup);
+  rpc DeleteWishGroup(DeleteWishGroupRequest) returns (google.protobuf.Empty);
+  rpc ListWishGroups(ListWishGroupsRequest) returns (ListWishGroupsResponse);
+  rpc ListGroupWishes(ListGroupWishesRequest) returns (ListGroupWishesResponse);
+  rpc AssignWishToGroup(AssignWishToGroupRequest) returns (AssignWishToGroupResponse);
+  rpc AddFollower(FollowerRequest) returns (google.protobuf.Empty);
+  rpc RemoveFollower(FollowerRequest) returns (google.protobuf.Empty);
+  rpc ListFollowers(ListFollowersRequest) returns (ListFollowersResponse);
+  rpc UnfollowGroup(UnfollowGroupRequest) returns (google.protobuf.Empty);
+  rpc ShareWish(WishShareRequest) returns (google.protobuf.Empty);
+  rpc RevokeWishShare(WishShareRequest) returns (google.protobuf.Empty);
+  rpc ListWishShares(ListWishSharesRequest) returns (ListWishSharesResponse);
+  rpc ListSharedWithMe(ListSharedWithMeRequest) returns (ListSharedWithMeResponse);
+  rpc ReserveWish(ReservationRequest) returns (google.protobuf.Empty);
+  rpc CancelReservation(ReservationRequest) returns (google.protobuf.Empty);
 }
