@@ -133,6 +133,45 @@ message UserGetResponse {
   kifi.users.User user = 1;
 }
 
+// Minimal display profile shared by internal directory operations.
+// Username and private User fields must remain outside this message.
+message UserPublicProfile {
+  int64 id = 1;
+  string name = 2;
+  string avatar = 3;
+}
+
+// Username is internal masking input, never a public batch profile field.
+message UserSearchMatch {
+  UserPublicProfile profile = 1;
+  string username = 2;
+  bool is_contact = 3;
+}
+
+// Trusted services supply authenticated caller and authorized contact IDs.
+message UserSearchRequest {
+  int64 caller_id = 1;
+  string query = 2;
+  int32 limit = 3;
+  repeated int64 contact_ids = 4;
+  // False (including omission) requires exact email matching.
+  bool email_prefix_enabled = 5;
+}
+
+message UserSearchResponse {
+  repeated UserSearchMatch matches = 1;
+}
+
+// Nonempty, unique positive IDs; bounded by transport, not the public 100-ID cap.
+message UserBatchGetRequest {
+  repeated int64 ids = 1;
+}
+
+// Unknown or physically deleted IDs are omitted.
+message UserBatchGetResponse {
+  repeated UserPublicProfile users = 1;
+}
+
 
 
 message FamilyCreateRequest{
@@ -179,6 +218,8 @@ service Users {
   rpc RegisterDevice(UserDevice) returns (UserDevice);
   rpc GetUserDevice(GetUserDevicesRequest) returns (UserDevice);
   rpc UpdateUserDevice(UpdateUserDeviceRequest) returns (google.protobuf.Empty);
+  rpc Search(UserSearchRequest) returns (UserSearchResponse);
+  rpc BatchGet(UserBatchGetRequest) returns (UserBatchGetResponse);
 }
 
 

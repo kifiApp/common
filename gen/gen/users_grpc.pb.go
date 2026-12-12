@@ -37,6 +37,8 @@ type UsersClient interface {
 	RegisterDevice(ctx context.Context, in *UserDevice, opts ...grpc.CallOption) (*UserDevice, error)
 	GetUserDevice(ctx context.Context, in *GetUserDevicesRequest, opts ...grpc.CallOption) (*UserDevice, error)
 	UpdateUserDevice(ctx context.Context, in *UpdateUserDeviceRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	Search(ctx context.Context, in *UserSearchRequest, opts ...grpc.CallOption) (*UserSearchResponse, error)
+	BatchGet(ctx context.Context, in *UserBatchGetRequest, opts ...grpc.CallOption) (*UserBatchGetResponse, error)
 }
 
 type usersClient struct {
@@ -173,6 +175,24 @@ func (c *usersClient) UpdateUserDevice(ctx context.Context, in *UpdateUserDevice
 	return out, nil
 }
 
+func (c *usersClient) Search(ctx context.Context, in *UserSearchRequest, opts ...grpc.CallOption) (*UserSearchResponse, error) {
+	out := new(UserSearchResponse)
+	err := c.cc.Invoke(ctx, "/kifi.users.Users/Search", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *usersClient) BatchGet(ctx context.Context, in *UserBatchGetRequest, opts ...grpc.CallOption) (*UserBatchGetResponse, error) {
+	out := new(UserBatchGetResponse)
+	err := c.cc.Invoke(ctx, "/kifi.users.Users/BatchGet", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UsersServer is the server API for Users service.
 // All implementations must embed UnimplementedUsersServer
 // for forward compatibility
@@ -191,6 +211,8 @@ type UsersServer interface {
 	RegisterDevice(context.Context, *UserDevice) (*UserDevice, error)
 	GetUserDevice(context.Context, *GetUserDevicesRequest) (*UserDevice, error)
 	UpdateUserDevice(context.Context, *UpdateUserDeviceRequest) (*emptypb.Empty, error)
+	Search(context.Context, *UserSearchRequest) (*UserSearchResponse, error)
+	BatchGet(context.Context, *UserBatchGetRequest) (*UserBatchGetResponse, error)
 	mustEmbedUnimplementedUsersServer()
 }
 
@@ -239,6 +261,12 @@ func (UnimplementedUsersServer) GetUserDevice(context.Context, *GetUserDevicesRe
 }
 func (UnimplementedUsersServer) UpdateUserDevice(context.Context, *UpdateUserDeviceRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateUserDevice not implemented")
+}
+func (UnimplementedUsersServer) Search(context.Context, *UserSearchRequest) (*UserSearchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Search not implemented")
+}
+func (UnimplementedUsersServer) BatchGet(context.Context, *UserBatchGetRequest) (*UserBatchGetResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BatchGet not implemented")
 }
 func (UnimplementedUsersServer) mustEmbedUnimplementedUsersServer() {}
 
@@ -505,6 +533,42 @@ func _Users_UpdateUserDevice_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Users_Search_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserSearchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsersServer).Search(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.users.Users/Search",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsersServer).Search(ctx, req.(*UserSearchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Users_BatchGet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserBatchGetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsersServer).BatchGet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.users.Users/BatchGet",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsersServer).BatchGet(ctx, req.(*UserBatchGetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Users_ServiceDesc is the grpc.ServiceDesc for Users service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -567,6 +631,14 @@ var Users_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UpdateUserDevice",
 			Handler:    _Users_UpdateUserDevice_Handler,
+		},
+		{
+			MethodName: "Search",
+			Handler:    _Users_Search_Handler,
+		},
+		{
+			MethodName: "BatchGet",
+			Handler:    _Users_BatchGet_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
