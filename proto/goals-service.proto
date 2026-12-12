@@ -214,6 +214,14 @@ message ListSharedWithMeResponse {
   repeated kifi.goals.Wish wishes = 2;
 }
 
+message ListContactIDsRequest {
+  int64 user_id = 1;
+}
+
+message ListContactIDsResponse {
+  repeated int64 user_ids = 1;
+}
+
 message ReservationRequest {
   int64 callerUserId = 1;
   int64 wishId = 2;
@@ -252,4 +260,5 @@ service Goals{
   rpc ListSharedWithMe(ListSharedWithMeRequest) returns (ListSharedWithMeResponse);
   rpc ReserveWish(ReservationRequest) returns (google.protobuf.Empty);
   rpc CancelReservation(ReservationRequest) returns (google.protobuf.Empty);
+  rpc ListContactIDs(ListContactIDsRequest) returns (ListContactIDsResponse);
 }

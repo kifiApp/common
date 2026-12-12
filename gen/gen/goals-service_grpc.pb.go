@@ -55,6 +55,7 @@ type GoalsClient interface {
 	ListSharedWithMe(ctx context.Context, in *ListSharedWithMeRequest, opts ...grpc.CallOption) (*ListSharedWithMeResponse, error)
 	ReserveWish(ctx context.Context, in *ReservationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	CancelReservation(ctx context.Context, in *ReservationRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	ListContactIDs(ctx context.Context, in *ListContactIDsRequest, opts ...grpc.CallOption) (*ListContactIDsResponse, error)
 }
 
 type goalsClient struct {
@@ -353,6 +354,15 @@ func (c *goalsClient) CancelReservation(ctx context.Context, in *ReservationRequ
 	return out, nil
 }
 
+func (c *goalsClient) ListContactIDs(ctx context.Context, in *ListContactIDsRequest, opts ...grpc.CallOption) (*ListContactIDsResponse, error) {
+	out := new(ListContactIDsResponse)
+	err := c.cc.Invoke(ctx, "/kifi.goals.service.v1.Goals/ListContactIDs", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GoalsServer is the server API for Goals service.
 // All implementations must embed UnimplementedGoalsServer
 // for forward compatibility
@@ -389,6 +399,7 @@ type GoalsServer interface {
 	ListSharedWithMe(context.Context, *ListSharedWithMeRequest) (*ListSharedWithMeResponse, error)
 	ReserveWish(context.Context, *ReservationRequest) (*emptypb.Empty, error)
 	CancelReservation(context.Context, *ReservationRequest) (*emptypb.Empty, error)
+	ListContactIDs(context.Context, *ListContactIDsRequest) (*ListContactIDsResponse, error)
 	mustEmbedUnimplementedGoalsServer()
 }
 
@@ -491,6 +502,9 @@ func (UnimplementedGoalsServer) ReserveWish(context.Context, *ReservationRequest
 }
 func (UnimplementedGoalsServer) CancelReservation(context.Context, *ReservationRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CancelReservation not implemented")
+}
+func (UnimplementedGoalsServer) ListContactIDs(context.Context, *ListContactIDsRequest) (*ListContactIDsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListContactIDs not implemented")
 }
 func (UnimplementedGoalsServer) mustEmbedUnimplementedGoalsServer() {}
 
@@ -1081,6 +1095,24 @@ func _Goals_CancelReservation_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Goals_ListContactIDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListContactIDsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GoalsServer).ListContactIDs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/kifi.goals.service.v1.Goals/ListContactIDs",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GoalsServer).ListContactIDs(ctx, req.(*ListContactIDsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Goals_ServiceDesc is the grpc.ServiceDesc for Goals service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1215,6 +1247,10 @@ var Goals_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CancelReservation",
 			Handler:    _Goals_CancelReservation_Handler,
+		},
+		{
+			MethodName: "ListContactIDs",
+			Handler:    _Goals_ListContactIDs_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
